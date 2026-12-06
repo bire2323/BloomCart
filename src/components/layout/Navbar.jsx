@@ -10,7 +10,13 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
-function Navbar({ cartCount = 0, searchQuery = '', onSearchChange, onCartOpen }) {
+function Navbar({
+  cartCount = 0,
+  searchQuery = '',
+  onSearchChange,
+  onSearchClear,
+  onCartOpen,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
 
@@ -86,6 +92,16 @@ function Navbar({ cartCount = 0, searchQuery = '', onSearchChange, onCartOpen })
               placeholder="Search"
               className="w-28 bg-transparent py-2 text-sm text-ink placeholder:text-muted/80 outline-none transition-all duration-200 focus:w-44 lg:w-36 lg:focus:w-52"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={onSearchClear}
+                aria-label="Clear search"
+                className="ml-1 inline-flex h-7 w-7 items-center justify-center text-muted transition-colors duration-200 hover:text-forest"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
           </form>
 
           {/* Mobile search toggle */}
@@ -154,6 +170,16 @@ function Navbar({ cartCount = 0, searchQuery = '', onSearchChange, onCartOpen })
               className="w-full bg-transparent text-sm text-ink placeholder:text-muted/80 outline-none"
               autoFocus
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={onSearchClear}
+                aria-label="Clear search"
+                className="inline-flex h-8 w-8 items-center justify-center text-muted transition-colors duration-200 hover:text-forest"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
           </form>
         </div>
       )}

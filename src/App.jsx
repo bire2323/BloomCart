@@ -7,14 +7,46 @@ import PromoBanner from './components/home/PromoBanner'
 import Benefits from './components/home/Benefits'
 import Newsletter from './components/home/Newsletter'
 import Footer from './components/layout/Footer'
+import CartDrawer from './components/layout/CartDrawer'
+import useLocalStorage from './hooks/useLocalStorage'
+
+function normalizeCartItems(value) {
+  if (!Array.isArray(value)) return []
+  return value
+    .filter(
+      (item) =>
+        item &&
+        typeof item.id === 'string' &&
+        typeof item.name === 'string' &&
+        typeof item.price === 'number' &&
+        typeof item.quantity === 'number' &&
+        item.quantity > 0,
+    )
+    .map((item) => ({
+      id: item.id,
+      name: item.name,
+      category: item.category || 'Collection',
+      price: item.price,
+      image: item.image || '',
+      quantity: Math.floor(item.quantity),
+    }))
+}
+
+function normalizeWishlist(value) {
+  if (!Array.isArray(value)) return []
+  return value.filter((id) => typeof id === 'string')
+}
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('')
-  const [cartItems, setCartItems] = useState([])
-  const [wishlistIds, setWishlistIds] = useState([])
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [cartItems, setCartItems] = useLocalStorage('bloomcart-cart', [], normalizeCartItems)
+  const [wishlistIds, setWishlistIds] = useLocalStorage('bloomcart-wishlist', [], normalizeWishlist)
+  const [isCartOpen, setIsCartOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const noticeTimeoutRef = useRef(null)
 
+  // Derived totals keep cart state as the single source of truth.
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
 
   const showNotice = (message) => {
@@ -31,37 +63,76 @@ function App() {
           item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
         )
       }
-      return [...current, { ...product, quantity: 1 }]
+      return [
+        ...current,
+        {
+          id: product.id,
+          name: product.name,
+          category: product.category,
+          price: product.price,
+          image: product.image,
+          quantity: 1,
+        },
+      ]
     })
-    showNotice(`${product.name} was added to your cart.`)
+    showNotice(`${product.name} was added to your bag.`)
+  }
+
+  const handleIncreaseQuantity = (productId) => {
+    setCartItems((current) =>
+      current.map((item) => (item.id === productId ? { ...item, quantity: item.quantity + 1 } : item)),
+    )
+  }
+
+  const handleDecreaseQuantity = (productId) => {
+    setCartItems((current) =>
+      current.map((item) =>
+        item.id === productId ? { ...item, quantity: Math.max(1, item.quantity - 1) } : item,
+      ),
+    )
+  }
+
+  const handleRemoveFromCart = (productId) => {
+    const item = cartItems.find((entry) => entry.id === productId)
+    setCartItems((current) => current.filter((entry) => entry.id !== productId))
+    if (item) showNotice(`${item.name} was removed from your bag.`)
+  }
+
+  const handleClearCart = () => {
+    setCartItems([])
+    showNotice('Your bag has been cleared.')
   }
 
   const handleToggleWishlist = (product) => {
     setWishlistIds((current) => {
       const isSaved = current.includes(product.id)
-      showNotice(isSaved ? `${product.name} removed from wishlist.` : `${product.name} saved to wishlist.`)
+      showNotice(isSaved ? `${product.name} removed from your wishlist.` : `${product.name} saved to your wishlist.`)
       return isSaved ? current.filter((id) => id !== product.id) : [...current, product.id]
     })
   }
 
   const handleCartOpen = () => {
-    const shopSection = document.querySelector('#shop')
-    if (shopSection) {
-      shopSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-    showNotice(
-      cartCount > 0
-        ? `You have ${cartCount} item${cartCount === 1 ? '' : 's'} in your cart. Cart details open in Phase 4.`
-        : 'Your cart is empty. Explore the collection to find something beautiful.',
-    )
+    setIsCartOpen(true)
+  }
+
+  const handleCartClose = () => {
+    setIsCartOpen(false)
   }
 
   const handleSelectCategory = (categoryName) => {
+    setSelectedCategory(categoryName)
     const shopSection = document.querySelector('#shop')
     if (shopSection) {
       shopSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-    showNotice(`${categoryName} selected. Category filtering will be available in Phase 4.`)
+  }
+
+  const handleSearchChange = (value) => {
+    setSearchQuery(value)
+  }
+
+  const handleSearchClear = () => {
+    setSearchQuery('')
   }
 
   return (
@@ -69,13 +140,21 @@ function App() {
       <Navbar
         cartCount={cartCount}
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={handleSearchChange}
+        onSearchClear={handleSearchClear}
         onCartOpen={handleCartOpen}
       />
       <main>
         <Hero />
-        <CategorySection onSelectCategory={handleSelectCategory} />
+        <CategorySection
+          selectedCategory={selectedCategory}
+          onSelectCategory={handleSelectCategory}
+        />
         <FeaturedProducts
+          searchQuery={searchQuery}
+          selectedCategory={selectedCategory}
+          onCategoryChange={handleSelectCategory}
+          onSearchClear={handleSearchClear}
           onAddToCart={handleAddToCart}
           onToggleWishlist={handleToggleWishlist}
           wishlistIds={wishlistIds}
@@ -85,6 +164,16 @@ function App() {
         <Newsletter />
       </main>
       <Footer />
+
+      <CartDrawer
+        isOpen={isCartOpen}
+        items={cartItems}
+        onClose={handleCartClose}
+        onIncrease={handleIncreaseQuantity}
+        onDecrease={handleDecreaseQuantity}
+        onRemove={handleRemoveFromCart}
+        onClear={handleClearCart}
+      />
 
       <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-4" aria-live="polite">
         <p
