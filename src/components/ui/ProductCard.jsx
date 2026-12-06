@@ -1,32 +1,12 @@
-import { Heart, Star } from 'lucide-react'
-
-function formatPrice(value) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value)
-}
-
-function StarRating({ rating }) {
-  return (
-    <div className="flex items-center gap-1.5" aria-label={`Rated ${rating} out of 5`}>
-      <div className="flex items-center gap-0.5 text-forest">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Star
-            key={star}
-            className={`h-3.5 w-3.5 ${star <= Math.round(rating) ? 'fill-forest' : 'fill-transparent text-sage'}`}
-            strokeWidth={1.5}
-            aria-hidden="true"
-          />
-        ))}
-      </div>
-      <span className="text-[12px] tracking-[0.02em] text-muted">{rating.toFixed(1)}</span>
-    </div>
-  )
-}
+import { Heart } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import StarRating from './StarRating'
+import { formatPrice } from '../../utils/formatPrice'
 
 function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = false }) {
+  const location = useLocation()
+  const productLinkState = { backgroundLocation: location }
+
   const handleAddToCart = () => {
     if (onAddToCart) onAddToCart(product)
   }
@@ -38,14 +18,19 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
   return (
     <article className="group flex h-full flex-col">
       <div className="relative overflow-hidden bg-[#EAE7E1]">
-        <div className="aspect-[4/5] overflow-hidden">
+        <Link
+          to={`/products/${product.id}`}
+          state={productLinkState}
+          aria-label={`View details for ${product.name}`}
+          className="block aspect-[4/5] overflow-hidden focus-visible:outline-forest"
+        >
           <img
             src={product.image}
             alt={product.name}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
-        </div>
+        </Link>
 
         <button
           type="button"
@@ -74,7 +59,13 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
         </p>
         <div className="mt-2 flex items-start justify-between gap-4">
           <h3 className="font-sans text-[17px] font-medium leading-snug tracking-[-0.01em] text-ink">
-            {product.name}
+            <Link
+              to={`/products/${product.id}`}
+              state={productLinkState}
+              className="transition-colors duration-200 hover:text-forest"
+            >
+              {product.name}
+            </Link>
           </h3>
           <p className="shrink-0 font-sans text-[16px] font-semibold tracking-[0.01em] text-ink">
             {formatPrice(product.price)}

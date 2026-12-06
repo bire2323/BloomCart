@@ -1,11 +1,10 @@
 import { categories } from '../../data/products'
 import SectionHeading from '../ui/SectionHeading'
-import { scrollToSection } from '../../utils/scrollToSection'
 
 function CategorySection({ selectedCategory = 'All', onSelectCategory }) {
+  // The shared handler selects the category and scrolls to the shop section.
   const handleSelect = (categoryName) => {
     if (onSelectCategory) onSelectCategory(categoryName)
-    scrollToSection('#shop')
   }
 
   return (

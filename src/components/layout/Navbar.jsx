@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Search, ShoppingBag, Menu, X } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Search, ShoppingBag, Menu, X, Heart } from 'lucide-react'
 import { scrollToSection } from '../../utils/scrollToSection'
 
 const navLinks = [
@@ -13,6 +14,7 @@ const navLinks = [
 
 function Navbar({
   cartCount = 0,
+  wishlistCount = 0,
   searchQuery = '',
   onSearchChange,
   onSearchClear,
@@ -21,21 +23,33 @@ function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const headerRef = useRef(null)
+  const navigate = useNavigate()
+  const location = useLocation()
+  const isHome = location.pathname === '/'
 
   const closeMobileMenu = () => {
     setMobileOpen(false)
   }
 
+  // Home route: smooth-scroll in place. Other routes: go home, then scroll.
+  const goToSection = (href) => {
+    if (isHome) {
+      scrollToSection(href)
+    } else {
+      navigate('/', { state: { scrollTo: href } })
+    }
+  }
+
   const handleNavClick = (href) => {
     closeMobileMenu()
-    scrollToSection(href)
+    goToSection(href)
   }
 
   const handleSearchSubmit = (event) => {
     event.preventDefault()
-    scrollToSection('#shop')
     setSearchOpen(false)
     closeMobileMenu()
+    goToSection('#shop')
   }
 
   useEffect(() => {
@@ -145,6 +159,20 @@ function Navbar({
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>
 
+          {/* Wishlist */}
+          <Link
+            to="/wishlist"
+            className="relative hidden h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-forest sm:inline-flex"
+            aria-label={`View wishlist, ${wishlistCount} item${wishlistCount === 1 ? '' : 's'}`}
+          >
+            <Heart className="h-[22px] w-[22px]" strokeWidth={1.5} aria-hidden="true" />
+            {wishlistCount > 0 && (
+              <span className="absolute top-1 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-blush px-1 text-[10px] font-semibold leading-none text-forest">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
+
           {/* Cart */}
           <button
             type="button"
@@ -215,7 +243,7 @@ function Navbar({
       <div
         id="mobile-menu"
         className={`overflow-hidden border-t border-line bg-ivory transition-all duration-300 ease-out lg:hidden ${
-          mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 border-transparent opacity-0'
+          mobileOpen ? 'max-h-[30rem] opacity-100' : 'max-h-0 border-transparent opacity-0'
         }`}
       >
         <nav className="flex flex-col px-5 py-4" aria-label="Mobile navigation">
@@ -227,11 +255,35 @@ function Navbar({
                 event.preventDefault()
                 handleNavClick(link.href)
               }}
-              className="border-b border-line/60 py-3 text-[13px] font-medium tracking-[0.14em] text-ink/85 uppercase transition-colors duration-200 last:border-b-0 hover:text-forest"
+              className="group flex items-center border-b border-line/60 py-3 text-[13px] font-medium tracking-[0.14em] text-ink/85 uppercase transition-colors duration-200 last:border-b-0 hover:text-forest focus-visible:text-forest"
             >
-              {link.label}
+              <span className="relative">
+                {link.label}
+                <span
+                  className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-forest transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
+                  aria-hidden="true"
+                />
+              </span>
             </a>
           ))}
+          <Link
+            to="/wishlist"
+            onClick={closeMobileMenu}
+            className="group flex items-center justify-between border-b border-line/60 py-3 text-[13px] font-medium tracking-[0.14em] text-ink/85 uppercase transition-colors duration-200 last:border-b-0 hover:text-forest focus-visible:text-forest"
+          >
+            <span className="relative">
+              Wishlist
+              <span
+                className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-forest transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
+                aria-hidden="true"
+              />
+            </span>
+            {wishlistCount > 0 && (
+              <span className="ml-3 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blush px-1.5 text-[10px] font-semibold text-forest">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
         </nav>
       </div>
     </header>

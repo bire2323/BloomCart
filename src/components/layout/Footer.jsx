@@ -1,4 +1,6 @@
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Mail } from 'lucide-react'
+import { scrollToSection } from '../../utils/scrollToSection'
 
 function InstagramIcon({ className, ...props }) {
   return (
@@ -39,11 +41,15 @@ const aboutLinks = [
 ]
 
 function Footer() {
+  const navigate = useNavigate()
+  const location = useLocation()
+
   const handleNavClick = (event, href) => {
     event.preventDefault()
-    const target = document.querySelector(href)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (location.pathname === '/') {
+      scrollToSection(href)
+    } else {
+      navigate('/', { state: { scrollTo: href } })
     }
   }
 

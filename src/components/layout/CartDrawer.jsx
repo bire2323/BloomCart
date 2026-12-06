@@ -1,13 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { X, Minus, Plus, Trash2, ShoppingBag } from 'lucide-react'
-
-function formatPrice(value) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value)
-}
+import { formatPrice } from '../../utils/formatPrice'
 
 function CartDrawer({
   isOpen,
