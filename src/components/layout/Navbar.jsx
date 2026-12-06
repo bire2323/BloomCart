@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Search, ShoppingBag, Menu, X } from 'lucide-react'
+import { scrollToSection } from '../../utils/scrollToSection'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -19,27 +20,52 @@ function Navbar({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const headerRef = useRef(null)
+
+  const closeMobileMenu = () => {
+    setMobileOpen(false)
+  }
 
   const handleNavClick = (href) => {
-    setMobileOpen(false)
-    const target = document.querySelector(href)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    closeMobileMenu()
+    scrollToSection(href)
   }
 
   const handleSearchSubmit = (event) => {
     event.preventDefault()
-    const shopSection = document.querySelector('#shop')
-    if (shopSection) {
-      shopSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    scrollToSection('#shop')
     setSearchOpen(false)
-    setMobileOpen(false)
+    closeMobileMenu()
   }
 
+  useEffect(() => {
+    if (!mobileOpen && !searchOpen) return undefined
+
+    const handlePointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        closeMobileMenu()
+        setSearchOpen(false)
+      }
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        closeMobileMenu()
+        setSearchOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [mobileOpen, searchOpen])
+
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-ivory/95 backdrop-blur-sm">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-line/80 bg-ivory/95 backdrop-blur-sm">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
         {/* Logo */}
         <a
@@ -123,6 +149,7 @@ function Navbar({
           <button
             type="button"
             onClick={onCartOpen}
+            data-cart-trigger="true"
             className="relative inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-forest"
             aria-label={`Open cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}
           >

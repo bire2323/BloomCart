@@ -1,13 +1,11 @@
 import { categories } from '../../data/products'
 import SectionHeading from '../ui/SectionHeading'
+import { scrollToSection } from '../../utils/scrollToSection'
 
 function CategorySection({ selectedCategory = 'All', onSelectCategory }) {
   const handleSelect = (categoryName) => {
     if (onSelectCategory) onSelectCategory(categoryName)
-    const shopSection = document.querySelector('#shop')
-    if (shopSection) {
-      shopSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    scrollToSection('#shop')
   }
 
   return (

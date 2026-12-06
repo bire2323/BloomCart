@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { X, Minus, Plus, Trash2, ShoppingBag } from 'lucide-react'
 
 function formatPrice(value) {
@@ -18,15 +18,60 @@ function CartDrawer({
   onRemove,
   onClear,
 }) {
-  // Close on Escape for keyboard accessibility.
+  const drawerRef = useRef(null)
+  const closeButtonRef = useRef(null)
+  const wasOpenRef = useRef(false)
+
+  // Close on Escape and keep keyboard focus trapped inside the open drawer.
   useEffect(() => {
     if (!isOpen) return undefined
+
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+
+      if (event.key !== 'Tab' || !drawerRef.current) return
+      const focusable = drawerRef.current.querySelectorAll(
+        'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      )
+      if (focusable.length === 0) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+
+      if (event.shiftKey && active === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
+
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, onClose])
+
+  // Move focus into the drawer on open, and restore it when the drawer closes.
+  useEffect(() => {
+    if (isOpen) {
+      wasOpenRef.current = true
+      window.requestAnimationFrame(() => {
+        closeButtonRef.current?.focus()
+      })
+      return undefined
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false
+      const cartTrigger = document.querySelector('[data-cart-trigger="true"]')
+      if (cartTrigger instanceof HTMLElement) cartTrigger.focus()
+    }
+    return undefined
+  }, [isOpen])
 
   // Prevent background scroll while the drawer is open.
   useEffect(() => {
@@ -57,6 +102,7 @@ function CartDrawer({
       />
 
       <aside
+        ref={drawerRef}
         role="dialog"
         aria-modal="true"
         aria-label="Your shopping bag"
@@ -77,6 +123,7 @@ function CartDrawer({
             </p>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Close shopping bag"

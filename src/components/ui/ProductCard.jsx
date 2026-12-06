@@ -89,7 +89,7 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
           <button
             type="button"
             onClick={handleAddToCart}
-            className="inline-flex w-full items-center justify-center border border-forest px-5 py-3 text-[12px] font-medium tracking-[0.14em] text-forest uppercase transition-colors duration-300 hover:bg-forest hover:text-[#F8F5EF]"
+            className="inline-flex min-h-11 w-full items-center justify-center border border-forest px-5 py-3 text-[12px] font-medium tracking-[0.14em] text-forest uppercase transition-colors duration-300 hover:bg-forest hover:text-[#F8F5EF]"
           >
             Add to Cart
           </button>
