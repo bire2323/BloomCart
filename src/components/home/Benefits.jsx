@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react'
 import { Flower2, Gift, Truck, ShieldCheck } from 'lucide-react'
+import SectionHeading from '../ui/SectionHeading'
 
 const benefits = [
   {
@@ -24,32 +26,69 @@ const benefits = [
 ]
 
 function Benefits() {
+  const [activeIndex, setActiveIndex] = useState(null)
+  const cardsRef = useRef(null)
+
+  // Clear the selected (tilted) card when clicking/tapping outside the cards.
+  useEffect(() => {
+    if (activeIndex === null) return undefined
+
+    const handlePointerDown = (event) => {
+      if (cardsRef.current && !cardsRef.current.contains(event.target)) {
+        setActiveIndex(null)
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => document.removeEventListener('pointerdown', handlePointerDown)
+  }, [activeIndex])
+
   return (
     <section id="about" className="border-y border-line bg-ivory px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-lg">
-          <p className="text-[12px] font-medium tracking-[0.22em] text-muted uppercase">
-            Why BloomCart
-          </p>
-          <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.01em] text-ink sm:text-[2.35rem]">
-            Care in every detail
-          </h2>
-        </div>
+        <SectionHeading
+          eyebrow="Why BloomCart"
+          title="Care in every detail"
+          description="From the first stem to the final delivery, everything is chosen and handled with intention."
+          align="left"
+        />
 
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {benefits.map((benefit) => {
+        <div ref={cardsRef} className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6">
+          {benefits.map((benefit, index) => {
             const Icon = benefit.icon
+            const isActive = activeIndex === index
+
             return (
-              <div key={benefit.title} className="border-t border-line pt-6">
-                <Icon
-                  className="h-6 w-6 text-forest"
-                  strokeWidth={1.4}
-                  aria-hidden="true"
-                />
-                <h3 className="mt-5 font-sans text-[16px] font-medium tracking-[0.01em] text-ink">
+              <div
+                key={benefit.title}
+                onClick={() => setActiveIndex(isActive ? null : index)}
+                className={`group flex h-full cursor-pointer flex-col border-2 p-6 transition-all duration-300 ease-out will-change-transform hover:-translate-y-1 hover:rotate-2 hover:rounded-2xl hover:border-forest hover:bg-ivory hover:text-ink hover:shadow-[0_18px_40px_rgba(37,41,35,0.28)] ${
+                  isActive
+                    ? '-translate-y-1 rotate-2 rounded-2xl border-forest bg-ivory text-ink shadow-[0_18px_40px_rgba(37,41,35,0.28)]'
+                    : 'border-[#F8F5EF]/20 bg-forest text-[#F8F5EF]'
+                }`}
+              >
+                <span
+                  className={`inline-flex h-12 w-12 items-center justify-center border transition-colors duration-300 ${
+                    isActive
+                      ? 'border-forest/25 bg-white text-forest'
+                      : 'border-[#F8F5EF]/25 bg-[#F8F5EF]/5 text-blush group-hover:border-forest/25 group-hover:bg-white group-hover:text-forest'
+                  }`}
+                >
+                  <Icon className="h-5 w-5" strokeWidth={1.4} aria-hidden="true" />
+                </span>
+                <h3
+                  className={`mt-5 font-sans text-[16px] font-medium tracking-[0.01em] transition-colors duration-300 ${
+                    isActive ? 'text-ink' : 'text-[#F8F5EF] group-hover:text-ink'
+                  }`}
+                >
                   {benefit.title}
                 </h3>
-                <p className="mt-3 max-w-[16rem] text-[14px] leading-[1.8] text-muted">
+                <p
+                  className={`mt-2.5 text-[14px] leading-[1.8] transition-colors duration-300 ${
+                    isActive ? 'text-muted' : 'text-[#D6D2C9] group-hover:text-muted'
+                  }`}
+                >
                   {benefit.description}
                 </p>
               </div>

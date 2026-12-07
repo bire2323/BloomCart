@@ -20,6 +20,15 @@ function FacebookIcon({ className, ...props }) {
   )
 }
 
+function TelegramIcon({ className, ...props }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true" {...props}>
+      <path d="M22 2 11 13" />
+      <path d="M22 2 15 22l-4-9-9-4 20-7Z" />
+    </svg>
+  )
+}
+
 const shopLinks = [
   { label: 'All Flowers', href: '#shop' },
   { label: 'Roses', href: '#categories' },
@@ -58,12 +67,18 @@ function Footer() {
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-12 border-b border-[#F8F5EF]/15 pb-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
+
+
             <a
               href="#home"
-              onClick={(event) => handleNavClick(event, '#home')}
-              className="inline-block font-serif text-[2rem] font-medium tracking-tight text-[#F8F5EF]"
+              onClick={(event) => {
+                event.preventDefault()
+                handleNavClick('#home')
+              }}
+              className="shrink-0 font-serif text-[1.7rem] font-medium tracking-tight text-forest"
+              aria-label="BloomCart home"
             >
-              BloomCart
+              <img src="/logoBloomCart.png" alt="BloomCart logo" className="h-16 lg:h-24 w-18 lg:w-24" />
             </a>
             <p className="mt-5 max-w-sm text-[15px] leading-[1.85] text-[#D6D2C9]">
               Thoughtfully curated flowers and beautiful gifts, crafted to make
@@ -89,8 +104,17 @@ function Footer() {
                 <FacebookIcon className="h-[18px] w-[18px]" />
               </a>
               <a
-                href="mailto:hello@bloomcart.com"
-                aria-label="Email BloomCart"
+                href="https://t.me/birhanu_21"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Telegram @birhanu_21"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#F8F5EF]/25 text-[#F8F5EF] transition-colors duration-200 hover:border-blush hover:text-blush"
+              >
+                <TelegramIcon className="h-[18px] w-[18px]" />
+              </a>
+              <a
+                href="mailto:birhanuderso10@gmail.com"
+                aria-label="Email birhanuderso10@gmail.com"
                 className="inline-flex h-10 w-10 items-center justify-center border border-[#F8F5EF]/25 text-[#F8F5EF] transition-colors duration-200 hover:border-blush hover:text-blush"
               >
                 <Mail className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
@@ -155,7 +179,24 @@ function Footer() {
                 ))}
               </ul>
               <div className="mt-6 space-y-2 text-[14px] leading-[1.8] text-[#D6D2C9]">
-                <p>hello@bloomcart.com</p>
+                <p>
+                  <a
+                    href="mailto:birhanuderso10@gmail.com"
+                    className="transition-colors duration-200 hover:text-blush"
+                  >
+                    birhanuderso10@gmail.com
+                  </a>
+                </p>
+                <p>
+                  <a
+                    href="https://t.me/birhanu_21"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition-colors duration-200 hover:text-blush"
+                  >
+                    Telegram · @birhanu_21
+                  </a>
+                </p>
                 <p>+1 (555) 234-5678</p>
                 <p>Mon – Sat, 9:00 – 18:00</p>
               </div>

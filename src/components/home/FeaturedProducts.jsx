@@ -73,17 +73,12 @@ function FeaturedProducts({
   return (
     <section id="shop" className="bg-[#FCFAF6] px-5 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading
-            eyebrow="The collection"
-            title="Flowers & Gifts, Thoughtfully Chosen"
-            description="A curated selection of our most-loved arrangements and gifts, made to celebrate life's meaningful moments."
-            align="left"
-          />
-          <p className="max-w-[14rem] text-[13px] leading-[1.8] text-muted md:pb-2 md:text-right">
-            Hand-selected blooms, prepared with care and delivered beautifully.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="The collection"
+          title="Flowers & Gifts, Thoughtfully Chosen"
+          description="Our most-loved arrangements and gifts for life's meaningful moments."
+          align="left"
+        />
 
         <div className="mt-10 flex flex-col gap-6 border-b border-line pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">

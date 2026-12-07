@@ -1,8 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { scrollToSection } from '../../utils/scrollToSection'
-
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=1600&q=80'
+import HERO_IMAGE from '../../assets/heroBloomCart.png'
 
 function Hero() {
   const handleScrollTo = (id) => {
@@ -76,12 +74,12 @@ function Hero() {
 
         {/* Image */}
         <div className="order-1 lg:order-2 lg:col-span-7">
-          <div className="relative">
+          <div className="relative mx-auto w-full max-w-[560px]">
             <div className="overflow-hidden bg-[#DDD8CF]">
               <img
                 src={HERO_IMAGE}
                 alt="A lush bouquet of blush and cream roses arranged in soft natural light"
-                className="h-[300px] w-full object-cover object-[center_40%] sm:h-[520px] sm:object-center lg:h-[540px]"
+                className="h-auto w-full"
                 fetchPriority="high"
                 decoding="async"
               />
