@@ -81,7 +81,7 @@ function Hero() {
               <img
                 src={HERO_IMAGE}
                 alt="A lush bouquet of blush and cream roses arranged in soft natural light"
-                className="h-[300px] w-full object-cover object-[center_40%] sm:h-[520px] sm:object-center lg:h-[680px]"
+                className="h-[300px] w-full object-cover object-[center_40%] sm:h-[520px] sm:object-center lg:h-[540px]"
                 fetchPriority="high"
                 decoding="async"
               />

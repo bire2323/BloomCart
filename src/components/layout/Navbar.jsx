@@ -82,6 +82,7 @@ function Navbar({
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-line/80 bg-ivory/95 backdrop-blur-sm">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
         {/* Logo */}
+
         <a
           href="#home"
           onClick={(event) => {
@@ -91,7 +92,7 @@ function Navbar({
           className="shrink-0 font-serif text-[1.7rem] font-medium tracking-tight text-forest"
           aria-label="BloomCart home"
         >
-          BloomCart
+          <img src="/logoBloomCart.png" alt="BloomCart logo" className="h-10 lg:h-16 w-10 lg:w-18" />
         </a>
 
         {/* Desktop navigation */}
@@ -242,9 +243,8 @@ function Navbar({
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`overflow-hidden border-t border-line bg-ivory transition-all duration-300 ease-out lg:hidden ${
-          mobileOpen ? 'max-h-[30rem] opacity-100' : 'max-h-0 border-transparent opacity-0'
-        }`}
+        className={`overflow-hidden border-t border-line bg-ivory transition-all duration-300 ease-out lg:hidden ${mobileOpen ? 'max-h-[30rem] opacity-100' : 'max-h-0 border-transparent opacity-0'
+          }`}
       >
         <nav className="flex flex-col px-5 py-4" aria-label="Mobile navigation">
           {navLinks.map((link) => (

@@ -54,8 +54,12 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
     if (!isModal) return undefined
 
     const previouslyFocused = document.activeElement
-    const previousOverflow = document.body.style.overflow
+    const previousBodyOverflow = document.body.style.overflow
+    const previousRootOverflow = document.documentElement.style.overflow
+    // Lock both the body and the root element so the page behind the modal
+    // cannot scroll on any browser (some use <html> as the scroll container).
     document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
     const raf = window.requestAnimationFrame(() => closeButtonRef.current?.focus())
 
     const handleKeyDown = (event) => {
@@ -92,7 +96,8 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
     return () => {
       window.cancelAnimationFrame(raf)
       document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
+      document.body.style.overflow = previousBodyOverflow
+      document.documentElement.style.overflow = previousRootOverflow
       if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus()
     }
   }, [isModal])
@@ -110,8 +115,8 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
       aria-labelledby="product-detail-title"
       className={
         isModal
-          ? 'relative flex h-full w-full flex-col overflow-hidden bg-[#FCFAF6] sm:h-auto sm:max-h-[90vh] sm:max-w-5xl sm:shadow-[0_24px_70px_rgba(37,41,35,0.22)]'
-          : 'relative flex flex-col overflow-hidden border border-line bg-[#FCFAF6]'
+          ? 'relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FCFAF6] sm:h-auto sm:max-h-[90dvh] sm:max-w-5xl sm:shadow-[0_24px_70px_rgba(37,41,35,0.22)]'
+          : 'relative flex flex-col border border-line bg-[#FCFAF6]'
       }
     >
       {isModal && (
@@ -126,7 +131,8 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
         </button>
       )}
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      {/* Modal owns its scroll surface; the standalone page scrolls with the document. */}
+      <div className={isModal ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain' : undefined}>
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="bg-[#EAE7E1]">
             <ProductGallery key={product.id} images={product.images} name={product.name} />
@@ -249,7 +255,9 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
 
       {/* Mobile purchase bar */}
       <div
-        className="border-t border-line bg-[#FCFAF6] px-4 pt-3 lg:hidden"
+        className={`z-10 shrink-0 border-t border-line bg-[#FCFAF6] px-4 pt-3 lg:hidden ${
+          isModal ? '' : 'sticky bottom-0 shadow-[0_-10px_30px_rgba(37,41,35,0.08)]'
+        }`}
         style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
       >
         <div className="flex items-center gap-3">

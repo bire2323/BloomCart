@@ -22,7 +22,7 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
           to={`/products/${product.id}`}
           state={productLinkState}
           aria-label={`View details for ${product.name}`}
-          className="block aspect-[4/5] overflow-hidden focus-visible:outline-forest"
+          className="block aspect-square overflow-hidden focus-visible:outline-forest"
         >
           <img
             src={product.image}
@@ -53,12 +53,12 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
         )}
       </div>
 
-      <div className="flex flex-1 flex-col pt-5">
+      <div className="flex flex-1 flex-col pt-4">
         <p className="text-[11px] font-medium tracking-[0.16em] text-muted uppercase">
           {product.category}
         </p>
-        <div className="mt-2 flex items-start justify-between gap-4">
-          <h3 className="font-sans text-[17px] font-medium leading-snug tracking-[-0.01em] text-ink">
+        <div className="mt-1.5 flex items-start justify-between gap-4">
+          <h3 className="font-sans text-[16px] font-medium leading-snug tracking-[-0.01em] text-ink">
             <Link
               to={`/products/${product.id}`}
               state={productLinkState}
@@ -67,20 +67,20 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
               {product.name}
             </Link>
           </h3>
-          <p className="shrink-0 font-sans text-[16px] font-semibold tracking-[0.01em] text-ink">
+          <p className="shrink-0 font-sans text-[15px] font-semibold tracking-[0.01em] text-ink">
             {formatPrice(product.price)}
           </p>
         </div>
 
-        <div className="mt-3">
+        <div className="mt-2.5">
           <StarRating rating={product.rating} />
         </div>
 
-        <div className="mt-5 pt-1">
+        <div className="mt-4">
           <button
             type="button"
             onClick={handleAddToCart}
-            className="inline-flex min-h-11 w-full items-center justify-center border border-forest px-5 py-3 text-[12px] font-medium tracking-[0.14em] text-forest uppercase transition-colors duration-300 hover:bg-forest hover:text-[#F8F5EF]"
+            className="inline-flex min-h-11 w-full items-center justify-center border border-forest px-5 py-2.5 text-[12px] font-medium tracking-[0.14em] text-forest uppercase transition-colors duration-300 hover:bg-forest hover:text-[#F8F5EF]"
           >
             Add to Cart
           </button>

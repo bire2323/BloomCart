@@ -4,6 +4,7 @@ import ProductDetailPage from '../pages/ProductDetailPage'
 import WishlistPage from '../pages/WishlistPage'
 import NotFoundPage from '../pages/NotFoundPage'
 import ProductDetailModal from '../components/product/ProductDetailModal'
+import ScrollToTop from '../components/routing/ScrollToTop'
 
 function AppRoutes() {
   const location = useLocation()
@@ -13,6 +14,8 @@ function AppRoutes() {
 
   return (
     <>
+      <ScrollToTop />
+
       <Routes location={backgroundLocation || location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/products/:productId" element={<ProductDetailPage />} />
