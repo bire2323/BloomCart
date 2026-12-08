@@ -14,7 +14,7 @@ function SectionHeading({ eyebrow, title, description, align = 'center', as = 'h
           <span className="inline-block h-px w-6 bg-sage" aria-hidden="true" />
         </p>
       )}
-      <Tag className="mt-4 font-serif text-[1.65rem] leading-[1.18] tracking-[-0.01em] text-ink sm:text-[2rem]">
+      <Tag className="mt-4 font-serif text-[1.4rem] leading-[1.2] tracking-[-0.01em] text-ink sm:text-[1.7rem]">
         {title}
       </Tag>
       {description && (

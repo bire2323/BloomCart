@@ -39,7 +39,7 @@ function Hero() {
             Flowers &amp; thoughtful gifts
           </p>
 
-          <h1 className="font-serif text-[2.1rem] leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.9rem] xl:text-[3.4rem]">
+          <h1 className="font-serif text-[1.8rem] leading-[1.1] tracking-[-0.02em] text-ink sm:text-3xl lg:text-[2.35rem] xl:text-[2.8rem]">
             Make Every
             <span className="mt-1 block text-forest">Moment Bloom</span>
           </h1>
@@ -80,14 +80,14 @@ function Hero() {
 
           <div className="mt-10 flex items-start gap-6 border-t border-line pt-6 sm:mt-14 sm:items-center sm:gap-10 sm:pt-7">
             <div>
-              <p className="font-serif text-xl text-forest">Fresh</p>
+              <p className="font-serif text-lg text-forest">Fresh</p>
               <p className="mt-1 text-[12px] tracking-[0.08em] text-muted uppercase">
                 Hand-selected blooms
               </p>
             </div>
             <span className="mt-1 h-10 w-px bg-line sm:mt-0" aria-hidden="true" />
             <div>
-              <p className="font-serif text-xl text-forest">Thoughtful</p>
+              <p className="font-serif text-lg text-forest">Thoughtful</p>
               <p className="mt-1 text-[12px] tracking-[0.08em] text-muted uppercase">
                 Gifts with meaning
               </p>

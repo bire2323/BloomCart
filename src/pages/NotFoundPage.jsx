@@ -6,7 +6,7 @@ function NotFoundPage() {
       <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-muted">
         Page not found
       </p>
-      <h1 className="mt-4 font-serif text-[1.95rem] leading-tight tracking-[-0.01em] text-ink">
+      <h1 className="mt-4 font-serif text-[1.65rem] leading-tight tracking-[-0.01em] text-ink">
         We couldn’t find that page
       </h1>
       <p className="mx-auto mt-4 max-w-md text-[14px] leading-[1.8] text-muted">

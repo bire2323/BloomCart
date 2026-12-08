@@ -24,7 +24,7 @@ function PromoBanner() {
               <span className="inline-block h-px w-6 bg-blush/70" aria-hidden="true" />
               A thoughtful gesture
             </p>
-            <h2 className="mt-6 font-serif text-[1.8rem] leading-[1.15] tracking-[-0.01em] text-[#F8F5EF] sm:text-[2.2rem]">
+            <h2 className="mt-6 font-serif text-[1.55rem] leading-[1.18] tracking-[-0.01em] text-[#F8F5EF] sm:text-[1.85rem]">
               Give Something
               <span className="mt-1 block text-blush">Beautiful</span>
             </h2>

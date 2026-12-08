@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Check, Heart, Share2, ShoppingBag } from 'lucide-react'
 import { products } from '../data/products'
 import { useStore } from '../context/StoreContext'
@@ -29,7 +29,7 @@ function WishlistEmptyState({ isSharedView, onExplore }) {
       <div className="mx-auto flex h-14 w-14 items-center justify-center border border-line bg-white text-blush">
         <Heart className="h-6 w-6" strokeWidth={1.3} aria-hidden="true" />
       </div>
-      <p className="mt-6 font-serif text-[1.55rem] leading-tight text-ink">
+      <p className="mt-6 font-serif text-[1.35rem] leading-tight text-ink">
         {isSharedView ? 'This wishlist is empty' : 'Your wishlist is empty'}
       </p>
       <p className="mx-auto mt-4 max-w-md text-[14px] leading-[1.8] text-muted">
@@ -85,8 +85,24 @@ function WishlistPage() {
   }
 
   return (
-    <section className="bg-[#FCFAF6] px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <section className="bg-[#FCFAF6] px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className="flex flex-wrap items-center gap-2 text-[12px] text-muted">
+            <li>
+              <Link to="/" className="transition-colors duration-200 hover:text-forest">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-line">
+              /
+            </li>
+            <li aria-current="page" className="text-ink">
+              {isSharedView ? 'Shared wishlist' : 'Wishlist'}
+            </li>
+          </ol>
+        </nav>
+
         <div className="flex flex-col gap-8 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow={isSharedView ? 'A shared wishlist' : 'Saved for later'}

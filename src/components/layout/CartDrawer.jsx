@@ -119,7 +119,7 @@ function CartDrawer({
         <div className="flex shrink-0 items-start justify-between border-b border-line px-5 py-5 sm:px-8 sm:py-6">
           <div>
             <p className="text-[11px] font-medium tracking-[0.2em] text-muted uppercase">BloomCart</p>
-            <h2 className="mt-1.5 font-serif text-[1.5rem] leading-none tracking-[-0.01em] text-ink sm:text-[1.7rem]">
+            <h2 className="mt-1.5 font-serif text-[1.3rem] leading-none tracking-[-0.01em] text-ink sm:text-[1.45rem]">
               Your Bag
               {itemCount > 0 && (
                 <span className="ml-2 align-middle font-sans text-[13px] font-normal tracking-normal text-muted">
@@ -145,7 +145,7 @@ function CartDrawer({
               <div className="flex h-14 w-14 items-center justify-center border border-line bg-ivory text-forest">
                 <ShoppingBag className="h-6 w-6" strokeWidth={1.3} aria-hidden="true" />
               </div>
-              <p className="mt-6 font-serif text-[1.5rem] text-ink">Your bag is empty</p>
+              <p className="mt-6 font-serif text-[1.3rem] text-ink">Your bag is empty</p>
               <p className="mt-3 max-w-[16rem] text-[14px] leading-[1.8] text-muted">
                 Discover thoughtfully curated flowers and gifts for someone special.
               </p>
@@ -233,7 +233,7 @@ function CartDrawer({
                   <span className="inline-block h-px w-6 bg-blush/70" aria-hidden="true" />
                   A thoughtful touch
                 </p>
-                <h3 className="mt-4 font-serif text-[1.45rem] leading-[1.15] text-[#F8F5EF]">
+                <h3 className="mt-4 font-serif text-[1.3rem] leading-[1.18] text-[#F8F5EF]">
                   Give Something <span className="text-blush">Beautiful</span>
                 </h3>
                 <p className="mt-3 text-[13.5px] leading-[1.8] text-[#E6E1D8]">
@@ -313,7 +313,7 @@ function CartDrawer({
                   <span className="inline-block h-px w-6 bg-sage" aria-hidden="true" />
                   Join the Bloom Club
                 </p>
-                <h3 className="mt-3 font-serif text-[1.35rem] leading-[1.2] text-ink">
+                <h3 className="mt-3 font-serif text-[1.2rem] leading-[1.22] text-ink">
                   Sign up for 10% off your first order
                 </h3>
                 <p className="mt-2 text-[13px] leading-[1.7] text-muted">

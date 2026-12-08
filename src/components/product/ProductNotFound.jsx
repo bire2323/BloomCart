@@ -17,7 +17,7 @@ function ProductNotFound({ variant = 'page', onClose }) {
       <div className="mx-auto flex h-14 w-14 items-center justify-center border border-line bg-ivory text-forest">
         <Flower2 className="h-6 w-6" strokeWidth={1.3} aria-hidden="true" />
       </div>
-      <h2 className="mt-6 font-serif text-[1.6rem] leading-tight text-ink">
+      <h2 className="mt-6 font-serif text-[1.4rem] leading-tight text-ink">
         This arrangement has wilted away
       </h2>
       <p className="mt-4 text-[14px] leading-[1.8] text-muted">

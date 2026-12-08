@@ -253,7 +253,7 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
             </p>
             <h2
               id="product-detail-title"
-              className="mt-2.5 font-serif text-[1.6rem] leading-[1.12] tracking-[-0.01em] text-ink sm:text-[1.9rem]"
+              className="mt-2.5 font-serif text-[1.35rem] leading-[1.15] tracking-[-0.01em] text-ink sm:text-[1.6rem]"
             >
               {product.name}
             </h2>
@@ -271,7 +271,7 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-4">
-              <p className="font-sans text-[22px] font-semibold tracking-[0.01em] text-ink">
+              <p className="font-sans text-[20px] font-semibold tracking-[0.01em] text-ink">
                 {formatPrice(unitPrice)}
               </p>
               <div className="flex items-center gap-3">

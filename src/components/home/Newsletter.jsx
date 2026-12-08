@@ -9,7 +9,7 @@ function Newsletter() {
             <span className="inline-block h-px w-6 bg-sage" aria-hidden="true" />
             The BloomCart journal
           </p>
-          <h2 className="mt-5 font-serif text-[1.65rem] leading-[1.18] tracking-[-0.01em] text-ink sm:text-[2.05rem]">
+          <h2 className="mt-5 font-serif text-[1.45rem] leading-[1.2] tracking-[-0.01em] text-ink sm:text-[1.75rem]">
             Let Beauty Arrive in Your Inbox
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-[1.85] text-muted">

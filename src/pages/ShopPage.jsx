@@ -194,7 +194,7 @@ function ShopPage() {
               <span className="inline-block h-px w-6 bg-sage" aria-hidden="true" />
               Shop the collection
             </p>
-            <h1 className="mt-3 font-serif text-[1.65rem] leading-[1.15] tracking-[-0.01em] text-ink sm:text-[2.05rem]">
+            <h1 className="mt-3 font-serif text-[1.4rem] leading-[1.2] tracking-[-0.01em] text-ink sm:text-[1.7rem]">
               Bouquets &amp; Arrangements
             </h1>
             <p className="mt-3 max-w-xl text-[14px] leading-[1.75] text-muted">

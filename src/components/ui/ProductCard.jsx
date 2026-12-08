@@ -68,7 +68,7 @@ function ProductCard({ product, onAddToCart, onToggleWishlist, isWishlisted = fa
           <p className="text-[10px] font-medium tracking-[0.16em] text-muted uppercase sm:text-[11px]">
             {product.category}
           </p>
-          <h3 className="mt-1 font-serif text-[1rem] font-medium leading-snug tracking-[-0.01em] text-ink sm:text-[1.15rem]">
+          <h3 className="mt-1 font-serif text-[0.95rem] font-medium leading-snug tracking-[-0.01em] text-ink sm:text-[1.05rem]">
             <Link
               to={`/products/${product.id}`}
               state={productLinkState}
