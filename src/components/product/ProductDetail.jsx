@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { Heart, ShoppingBag, X } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import {
+  Heart,
+  ShoppingBag,
+  X,
+  ArrowLeft,
+  Share2,
+  Truck,
+  Gift,
+  Scissors,
+  BookOpen,
+} from 'lucide-react'
 import { useStore } from '../../context/StoreContext'
 import { formatPrice } from '../../utils/formatPrice'
 import ProductGallery from './ProductGallery'
@@ -19,10 +30,35 @@ function DetailList({ items }) {
   )
 }
 
+const productBenefits = [
+  { icon: Truck, label: 'Same-day delivery available' },
+  { icon: Gift, label: 'Signature linen wrap and ribbon' },
+  { icon: Scissors, label: 'Hand-tied daily by master florists' },
+  { icon: BookOpen, label: 'Flower care guide included' },
+]
+
+function normalizeSizes(product) {
+  const raw = Array.isArray(product.sizeOptions) ? product.sizeOptions : []
+  return raw.map((option) =>
+    typeof option === 'string'
+      ? { label: option, price: product.price }
+      : { label: option.label ?? option.name ?? 'Size', price: option.price ?? product.price },
+  )
+}
+
 function ProductDetail({ product, variant = 'modal', onClose }) {
-  const { addToCart, openCart, toggleWishlist, wishlistIds, cartCount, isCartOpen } = useStore()
+  const { addToCart, openCart, toggleWishlist, wishlistIds, cartCount, isCartOpen, showNotice } =
+    useStore()
+  const navigate = useNavigate()
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
+
+  const sizes = normalizeSizes(product)
+  const [selectedSize, setSelectedSize] = useState(0)
+  const activeSize = sizes[selectedSize]
+  const unitPrice = activeSize ? activeSize.price : product.price
+  const hasVariantPricing = sizes.some((size) => size.price !== product.price)
+
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
 
@@ -107,6 +143,32 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
     setAdded(true)
   }
 
+  const handleBack = () => {
+    if (isModal) {
+      onCloseRef.current?.()
+    } else {
+      navigate('/')
+    }
+  }
+
+  const handleShare = async () => {
+    const url = `${window.location.origin}/products/${product.id}`
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: product.name, url })
+        return
+      }
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        showNotice?.('Product link copied to clipboard.')
+      } else {
+        window.prompt('Copy this product link:', url)
+      }
+    } catch {
+      // User cancelled the native share sheet, or clipboard was blocked.
+    }
+  }
+
   const dialogContent = (
     <div
       ref={dialogRef}
@@ -115,36 +177,83 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
       aria-labelledby="product-detail-title"
       className={
         isModal
-          ? 'relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#FCFAF6] sm:h-auto sm:max-h-[90dvh] sm:max-w-5xl sm:shadow-[0_24px_70px_rgba(37,41,35,0.22)]'
+          ? 'relative flex h-[100dvh] max-h-[100dvh] w-full flex-col overflow-hidden bg-[#FCFAF6] sm:h-auto sm:max-h-[90dvh] sm:max-w-5xl sm:shadow-[0_24px_70px_rgba(37,41,35,0.22)]'
           : 'relative flex flex-col border border-line bg-[#FCFAF6]'
       }
     >
+      {/* Desktop-only floating close for the modal */}
       {isModal && (
         <button
           ref={closeButtonRef}
           type="button"
           onClick={() => onCloseRef.current?.()}
           aria-label="Close product details"
-          className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ivory/90 text-ink shadow-sm backdrop-blur-sm transition-colors duration-200 hover:bg-white hover:text-forest sm:right-4 sm:top-4 sm:rounded-none sm:bg-transparent sm:shadow-none"
+          className="absolute right-3 top-3 z-20 hidden h-10 w-10 items-center justify-center bg-ivory/90 text-ink shadow-sm backdrop-blur-sm transition-colors duration-200 hover:bg-white hover:text-forest sm:right-4 sm:top-4 sm:bg-transparent sm:shadow-none lg:inline-flex"
         >
           <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         </button>
       )}
 
+      {/* Mobile product navigation header */}
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line bg-[#FCFAF6] px-2 py-2 lg:hidden">
+        <button
+          type="button"
+          onClick={handleBack}
+          aria-label="Go back"
+          className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-forest"
+        >
+          <ArrowLeft className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+        </button>
+
+        <p className="min-w-0 flex-1 truncate text-center text-[13px] font-medium text-ink">
+          {product.name}
+        </p>
+
+        <div className="flex items-center">
+          <button
+            type="button"
+            onClick={handleShare}
+            aria-label="Share product"
+            className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-forest"
+          >
+            <Share2 className="h-[19px] w-[19px]" strokeWidth={1.6} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => toggleWishlist(product)}
+            aria-pressed={isWishlisted}
+            aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
+            className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-forest"
+          >
+            <Heart
+              className={`h-[19px] w-[19px] ${isWishlisted ? 'fill-blush text-blush' : ''}`}
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      </div>
+
       {/* Modal owns its scroll surface; the standalone page scrolls with the document. */}
-      <div className={isModal ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain' : undefined}>
+      <div
+        className={
+          isModal
+            ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]'
+            : undefined
+        }
+      >
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="bg-[#EAE7E1]">
             <ProductGallery key={product.id} images={product.images} name={product.name} />
           </div>
 
-          <div className="px-5 pb-8 pt-6 sm:px-8 sm:pt-8 lg:px-10 lg:py-10">
+          <div className="px-5 pb-8 pt-5 sm:px-8 sm:pt-8 lg:px-10 lg:py-10">
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
               {product.category}
             </p>
             <h2
               id="product-detail-title"
-              className="mt-3 font-serif text-[1.9rem] leading-[1.1] tracking-[-0.01em] text-ink sm:text-[2.3rem]"
+              className="mt-2.5 font-serif text-[1.9rem] leading-[1.1] tracking-[-0.01em] text-ink sm:text-[2.3rem]"
             >
               {product.name}
             </h2>
@@ -161,31 +270,73 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
               </span>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-4">
+            <div className="mt-4 flex items-center justify-between gap-4">
               <p className="font-sans text-[24px] font-semibold tracking-[0.01em] text-ink">
-                {formatPrice(product.price)}
+                {formatPrice(unitPrice)}
               </p>
-              <button
-                type="button"
-                onClick={() => toggleWishlist(product)}
-                aria-pressed={isWishlisted}
-                aria-label={
-                  isWishlisted
-                    ? `Remove ${product.name} from wishlist`
-                    : `Save ${product.name} to wishlist`
-                }
-                className="inline-flex h-11 w-11 items-center justify-center border border-line bg-white text-ink transition-colors duration-200 hover:border-forest hover:text-forest"
-              >
-                <Heart
-                  className={`h-[18px] w-[18px] ${isWishlisted ? 'fill-blush text-blush' : ''}`}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-              </button>
+              <div className="flex items-center gap-3">
+                {isWishlisted && (
+                  <span className="hidden items-center gap-1.5 text-[12px] text-blush sm:flex">
+                    <Heart className="h-3.5 w-3.5 fill-blush" strokeWidth={1.5} aria-hidden="true" />
+                    Saved in Wishlist
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => toggleWishlist(product)}
+                  aria-pressed={isWishlisted}
+                  aria-label={
+                    isWishlisted
+                      ? `Remove ${product.name} from wishlist`
+                      : `Save ${product.name} to wishlist`
+                  }
+                  className="inline-flex h-11 w-11 items-center justify-center border border-line bg-white text-ink transition-colors duration-200 hover:border-forest hover:text-forest"
+                >
+                  <Heart
+                    className={`h-[18px] w-[18px] ${isWishlisted ? 'fill-blush text-blush' : ''}`}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
             </div>
 
             {product.shortDescription && (
               <p className="mt-5 text-[15px] leading-[1.8] text-muted">{product.shortDescription}</p>
+            )}
+
+            {/* Size selection (only for products that define sizes) */}
+            {sizes.length > 0 && (
+              <div className="mt-6">
+                <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">
+                  Select size
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {sizes.map((size, index) => {
+                    const isSelected = index === selectedSize
+                    return (
+                      <button
+                        key={size.label}
+                        type="button"
+                        onClick={() => setSelectedSize(index)}
+                        aria-pressed={isSelected}
+                        className={`inline-flex items-center gap-2 border px-4 py-2.5 text-[13px] transition-colors duration-200 ${
+                          isSelected
+                            ? 'border-forest bg-forest text-[#F8F5EF]'
+                            : 'border-line bg-white text-ink hover:border-sage'
+                        }`}
+                      >
+                        <span>{size.label}</span>
+                        {hasVariantPricing && (
+                          <span className={isSelected ? 'text-[#F8F5EF]/80' : 'text-muted'}>
+                            {formatPrice(size.price)}
+                          </span>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
             )}
 
             <div className="mt-6 hidden lg:block">
@@ -221,17 +372,6 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
               </div>
             )}
 
-            {product.sizeOptions?.length > 0 && (
-              <div className="mt-6 border-t border-line pt-6">
-                <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">
-                  Available sizes
-                </h3>
-                <p className="mt-3 text-[14px] leading-[1.8] text-muted">
-                  {product.sizeOptions.join(' · ')}
-                </p>
-              </div>
-            )}
-
             {product.productDetails?.length > 0 && (
               <div className="mt-6 border-t border-line pt-6">
                 <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">
@@ -240,6 +380,25 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
                 <DetailList items={product.productDetails} />
               </div>
             )}
+
+            <div className="mt-6 border-t border-line pt-6">
+              <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">
+                Why BloomCart
+              </h3>
+              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {productBenefits.map((benefit) => {
+                  const Icon = benefit.icon
+                  return (
+                    <li key={benefit.label} className="flex items-center gap-3 text-[13px] text-muted">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-line bg-white text-forest">
+                        <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                      </span>
+                      <span className="leading-snug">{benefit.label}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
 
             {product.careInstructions?.length > 0 && (
               <div className="mt-6 border-t border-line pt-6">
@@ -267,16 +426,21 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
             onClick={handleAddToCart}
             className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-forest px-4 py-3 text-[12px] font-medium tracking-[0.14em] text-[#F8F5EF] uppercase transition-colors duration-300 hover:bg-[#1c3228]"
           >
-            Add · {formatPrice(product.price * quantity)}
+            Add · {formatPrice(unitPrice * quantity)}
           </button>
         </div>
+        {added && (
+          <p className="mt-2 text-center text-[12px] text-forest" aria-live="polite">
+            Added to your bag
+          </p>
+        )}
       </div>
     </div>
   )
 
   if (!isModal) {
     return (
-      <section className="bg-ivory px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      <section className="bg-ivory px-4 py-6 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <div className="mx-auto w-full max-w-6xl">{dialogContent}</div>
       </section>
     )

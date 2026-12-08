@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Mail } from 'lucide-react'
 import { scrollToSection } from '../../utils/scrollToSection'
 
@@ -30,10 +30,10 @@ function TelegramIcon({ className, ...props }) {
 }
 
 const shopLinks = [
-  { label: 'All Flowers', href: '#shop' },
-  { label: 'Roses', href: '#categories' },
-  { label: 'Bouquets', href: '#categories' },
-  { label: 'Gift Sets', href: '#shop' },
+  { label: 'All Flowers', to: '/shop' },
+  { label: 'Roses', to: '/shop?category=Roses' },
+  { label: 'Bouquets', to: '/shop?category=Bouquets' },
+  { label: 'Gift Sets', to: '/shop?category=Gift%20Sets' },
 ]
 
 const supportLinks = [
@@ -130,13 +130,12 @@ function Footer() {
               <ul className="mt-5 space-y-3">
                 {shopLinks.map((link) => (
                   <li key={link.label}>
-                    <a
-                      href={link.href}
-                      onClick={(event) => handleNavClick(event, link.href)}
+                    <Link
+                      to={link.to}
                       className="text-[14px] text-[#D6D2C9] transition-colors duration-200 hover:text-blush"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

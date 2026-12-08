@@ -5,7 +5,7 @@ import { scrollToSection } from '../../utils/scrollToSection'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'Shop', href: '#shop' },
+  { label: 'Shop', to: '/shop' },
   { label: 'Flowers', href: '#categories' },
   { label: 'Gifts', href: '#promo' },
   { label: 'About', href: '#about' },
@@ -26,6 +26,13 @@ function Navbar({
   const navigate = useNavigate()
   const location = useLocation()
   const isHome = location.pathname === '/'
+  const isShopActive =
+    location.pathname === '/shop' || location.pathname.startsWith('/products')
+
+  const isLinkActive = (link) => {
+    if (link.to === '/shop') return isShopActive
+    return Boolean(link.href === '#home' && isHome)
+  }
 
   const closeMobileMenu = () => {
     setMobileOpen(false)
@@ -49,7 +56,7 @@ function Navbar({
     event.preventDefault()
     setSearchOpen(false)
     closeMobileMenu()
-    goToSection('#shop')
+    navigate('/shop')
   }
 
   useEffect(() => {
@@ -80,7 +87,7 @@ function Navbar({
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-line/80 bg-ivory/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
         {/* Logo */}
 
         <a
@@ -89,32 +96,64 @@ function Navbar({
             event.preventDefault()
             handleNavClick('#home')
           }}
-          className="shrink-0 font-serif text-[1.7rem] font-medium tracking-tight text-forest"
+          className="flex shrink-0 items-center gap-2 font-serif text-[1.7rem] font-medium tracking-tight text-forest"
           aria-label="BloomCart home"
         >
-          <img src="/logoBloomCart.png" alt="BloomCart logo" className="h-10 lg:h-16 w-10 lg:w-18" />
+          <img src="/logoBloomCart.png" alt="BloomCart logo" className="h-9 w-9 lg:h-16 lg:w-18" />
+          <span className="hidden font-serif text-[1.25rem] font-medium tracking-tight text-forest min-[360px]:inline lg:hidden">
+            BloomCart
+          </span>
         </a>
 
         {/* Desktop navigation */}
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={(event) => {
-                event.preventDefault()
-                handleNavClick(link.href)
-              }}
-              className="group relative py-1 text-[13px] font-medium tracking-[0.14em] text-ink/80 uppercase transition-colors duration-200 hover:text-forest"
-            >
-              {link.label}
-              <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-forest transition-transform duration-300 ease-out group-hover:scale-x-100" />
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const active = isLinkActive(link)
+            const linkClass = `group relative py-1 text-[13px] font-medium tracking-[0.14em] uppercase transition-colors duration-200 hover:text-forest ${
+              active ? 'text-forest' : 'text-ink/80'
+            }`
+            const underline = (
+              <span
+                className={`absolute bottom-0 left-0 h-px w-full origin-left bg-forest transition-transform duration-300 ease-out ${
+                  active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                }`}
+              />
+            )
+
+            if (link.to) {
+              return (
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  aria-current={active ? 'page' : undefined}
+                  className={linkClass}
+                >
+                  {link.label}
+                  {underline}
+                </Link>
+              )
+            }
+
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(event) => {
+                  event.preventDefault()
+                  handleNavClick(link.href)
+                }}
+                aria-current={active ? 'page' : undefined}
+                className={linkClass}
+              >
+                {link.label}
+                {underline}
+              </a>
+            )
+          })}
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           {/* Desktop search */}
           <form
             onSubmit={handleSearchSubmit}
@@ -148,7 +187,7 @@ function Navbar({
           {/* Mobile search toggle */}
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-forest md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center text-ink transition-colors duration-200 hover:text-forest sm:h-10 sm:w-10 md:hidden"
             aria-label={searchOpen ? 'Close search' : 'Open search'}
             aria-expanded={searchOpen}
             aria-controls="mobile-search"
@@ -163,10 +202,10 @@ function Navbar({
           {/* Wishlist */}
           <Link
             to="/wishlist"
-            className="relative hidden h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-forest sm:inline-flex"
+            className="relative inline-flex h-9 w-9 items-center justify-center text-ink transition-colors duration-200 hover:text-forest sm:h-10 sm:w-10"
             aria-label={`View wishlist, ${wishlistCount} item${wishlistCount === 1 ? '' : 's'}`}
           >
-            <Heart className="h-[22px] w-[22px]" strokeWidth={1.5} aria-hidden="true" />
+            <Heart className="h-[20px] w-[20px] sm:h-[22px] sm:w-[22px]" strokeWidth={1.5} aria-hidden="true" />
             {wishlistCount > 0 && (
               <span className="absolute top-1 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-blush px-1 text-[10px] font-semibold leading-none text-forest">
                 {wishlistCount}
@@ -179,7 +218,7 @@ function Navbar({
             type="button"
             onClick={onCartOpen}
             data-cart-trigger="true"
-            className="relative inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-forest"
+            className="relative inline-flex h-9 w-9 items-center justify-center text-ink transition-colors duration-200 hover:text-forest sm:h-10 sm:w-10"
             aria-label={`Open cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}
           >
             <ShoppingBag className="h-[22px] w-[22px]" strokeWidth={1.5} aria-hidden="true" />
@@ -191,7 +230,7 @@ function Navbar({
           {/* Mobile menu toggle */}
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-forest lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center text-ink transition-colors duration-200 hover:text-forest sm:h-10 sm:w-10 lg:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -247,25 +286,52 @@ function Navbar({
           }`}
       >
         <nav className="flex flex-col px-5 py-4" aria-label="Mobile navigation">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={(event) => {
-                event.preventDefault()
-                handleNavClick(link.href)
-              }}
-              className="group flex items-center border-b border-line/60 py-3 text-[13px] font-medium tracking-[0.14em] text-ink/85 uppercase transition-colors duration-200 last:border-b-0 hover:text-forest focus-visible:text-forest"
-            >
+          {navLinks.map((link) => {
+            const active = isLinkActive(link)
+            const mobileClass = `group flex items-center border-b border-line/60 py-3 text-[13px] font-medium tracking-[0.14em] uppercase transition-colors duration-200 last:border-b-0 hover:text-forest focus-visible:text-forest ${
+              active ? 'text-forest' : 'text-ink/85'
+            }`
+            const label = (
               <span className="relative">
                 {link.label}
                 <span
-                  className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-forest transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
+                  className={`absolute -bottom-1 left-0 h-px w-full origin-left bg-forest transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100 ${
+                    active ? 'scale-x-100' : 'scale-x-0'
+                  }`}
                   aria-hidden="true"
                 />
               </span>
-            </a>
-          ))}
+            )
+
+            if (link.to) {
+              return (
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  onClick={closeMobileMenu}
+                  aria-current={active ? 'page' : undefined}
+                  className={mobileClass}
+                >
+                  {label}
+                </Link>
+              )
+            }
+
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(event) => {
+                  event.preventDefault()
+                  handleNavClick(link.href)
+                }}
+                aria-current={active ? 'page' : undefined}
+                className={mobileClass}
+              >
+                {label}
+              </a>
+            )
+          })}
           <Link
             to="/wishlist"
             onClick={closeMobileMenu}

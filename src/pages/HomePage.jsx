@@ -10,16 +10,7 @@ import { useStore } from '../context/StoreContext'
 import { scrollToSection } from '../utils/scrollToSection'
 
 function HomePage() {
-  const {
-    searchQuery,
-    selectedCategory,
-    selectCategory,
-    changeCategory,
-    clearSearch,
-    addToCart,
-    toggleWishlist,
-    wishlistIds,
-  } = useStore()
+  const { addToCart, toggleWishlist, wishlistIds } = useStore()
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -37,15 +28,15 @@ function HomePage() {
     return () => window.cancelAnimationFrame(raf)
   }, [location, navigate])
 
+  const handleSelectCategory = (categoryName) => {
+    navigate(categoryName === 'All' ? '/shop' : `/shop?category=${encodeURIComponent(categoryName)}`)
+  }
+
   return (
     <>
       <Hero />
-      <CategorySection selectedCategory={selectedCategory} onSelectCategory={selectCategory} />
+      <CategorySection selectedCategory="All" onSelectCategory={handleSelectCategory} />
       <FeaturedProducts
-        searchQuery={searchQuery}
-        selectedCategory={selectedCategory}
-        onCategoryChange={changeCategory}
-        onSearchClear={clearSearch}
         onAddToCart={addToCart}
         onToggleWishlist={toggleWishlist}
         wishlistIds={wishlistIds}

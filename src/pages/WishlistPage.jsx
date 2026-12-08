@@ -64,7 +64,7 @@ function WishlistPage() {
   const count = wishlistProducts.length
   const isEmpty = count === 0
 
-  const goToShop = () => navigate('/', { state: { scrollTo: '#shop' } })
+  const goToShop = () => navigate('/shop')
 
   const handleShare = async () => {
     if (isEmpty) return
@@ -136,7 +136,7 @@ function WishlistPage() {
         {isEmpty ? (
           <WishlistEmptyState isSharedView={isSharedView} onExplore={goToShop} />
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
             {wishlistProducts.map((product) => (
               <ProductCard
                 key={product.id}

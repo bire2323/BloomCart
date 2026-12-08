@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import CartDrawer from './components/layout/CartDrawer'
+import BottomNav from './components/layout/BottomNav'
+import DeliveryAnnouncement from './components/home/DeliveryAnnouncement'
 import AppRoutes from './routes/AppRoutes'
 import { StoreContext } from './context/StoreContext'
 import useLocalStorage from './hooks/useLocalStorage'
-import { scrollToSection } from './utils/scrollToSection'
 
 function normalizeCartItems(value) {
   if (!Array.isArray(value)) return []
@@ -35,6 +37,9 @@ function normalizeWishlist(value) {
 }
 
 function App() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const isShopRoute = location.pathname.startsWith('/shop')
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useLocalStorage('bloomcart-cart', [], normalizeCartItems)
@@ -124,7 +129,11 @@ function App() {
 
   const selectCategory = (categoryName) => {
     setSelectedCategory(categoryName)
-    scrollToSection('#shop')
+    navigate(
+      categoryName && categoryName !== 'All'
+        ? `/shop?category=${encodeURIComponent(categoryName)}`
+        : '/shop',
+    )
   }
 
   const clearSearch = () => setSearchQuery('')
@@ -148,11 +157,12 @@ function App() {
     changeCategory,
     selectCategory,
     clearSearch,
+    showNotice,
   }
 
   return (
     <StoreContext.Provider value={storeValue}>
-      <div className="min-h-screen bg-ivory text-ink">
+      <div className="min-h-screen bg-ivory pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-ink lg:pb-0">
         <Navbar
           cartCount={cartCount}
           wishlistCount={wishlistIds.length}
@@ -161,6 +171,7 @@ function App() {
           onSearchClear={clearSearch}
           onCartOpen={openCart}
         />
+        {!isShopRoute && <DeliveryAnnouncement />}
         <main>
           <AppRoutes />
         </main>
@@ -176,8 +187,10 @@ function App() {
           onClear={clearCart}
         />
 
+        <BottomNav onCartOpen={openCart} />
+
         <div
-          className="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-4"
+          className="pointer-events-none fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[80] flex justify-center px-4 lg:bottom-6"
           aria-live="polite"
         >
           <p

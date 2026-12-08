@@ -16,7 +16,29 @@ function CategorySection({ selectedCategory = 'All', onSelectCategory }) {
           description="From timeless roses to thoughtful gifts, explore our curated collections for every occasion."
         />
 
-        <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-6 lg:gap-x-5">
+        {/* Mobile category chips */}
+        <div className="-mx-5 mt-8 flex snap-x gap-2 overflow-x-auto px-5 pb-1 no-scrollbar lg:hidden">
+          {['All', ...categories.map((category) => category.name)].map((name) => {
+            const isActive = selectedCategory === name
+            return (
+              <button
+                key={name}
+                type="button"
+                onClick={() => handleSelect(name)}
+                aria-pressed={isActive}
+                className={`shrink-0 snap-start rounded-full border px-4 py-2 text-[12px] font-medium tracking-[0.04em] transition-colors duration-200 ${
+                  isActive
+                    ? 'border-forest bg-forest text-[#F8F5EF]'
+                    : 'border-line bg-white text-muted hover:border-sage hover:text-ink'
+                }`}
+              >
+                {name}
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-14 md:grid-cols-3 md:gap-y-10 lg:grid-cols-6 lg:gap-x-5">
           {categories.map((category) => {
             const isSelected = selectedCategory === category.name
             return (

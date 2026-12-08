@@ -62,13 +62,27 @@ function ProductGallery({ images = [], name }) {
 
         {canZoom && (
           <span
-            className={`pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-white/90 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-forest backdrop-blur-sm transition-opacity duration-200 ${
+            className={`pointer-events-none absolute bottom-3 right-3 hidden items-center gap-1.5 bg-white/90 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-forest backdrop-blur-sm transition-opacity duration-200 sm:inline-flex ${
               zooming ? 'opacity-0' : 'opacity-100'
             }`}
           >
             <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
             Hover to zoom
           </span>
+        )}
+
+        {list.length > 1 && (
+          <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1.5 backdrop-blur-sm sm:hidden">
+            {list.map((image, index) => (
+              <span
+                key={image}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  index === safeIndex ? 'w-5 bg-forest' : 'w-1.5 bg-forest/30'
+                }`}
+                aria-hidden="true"
+              />
+            ))}
+          </div>
         )}
       </div>
 

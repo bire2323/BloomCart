@@ -1,13 +1,10 @@
+import { useNavigate } from 'react-router-dom'
+
 const PROMO_IMAGE =
   'https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=1400&q=80'
 
 function PromoBanner() {
-  const handleExploreGifts = () => {
-    const shopSection = document.querySelector('#shop')
-    if (shopSection) {
-      shopSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
+  const navigate = useNavigate()
 
   return (
     <section id="promo" className="bg-ivory px-5 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -37,7 +34,7 @@ function PromoBanner() {
             </p>
             <button
               type="button"
-              onClick={handleExploreGifts}
+              onClick={() => navigate('/shop')}
               className="mt-10 inline-flex items-center justify-center border border-[#F8F5EF]/70 px-8 py-4 text-[12px] font-medium tracking-[0.16em] text-[#F8F5EF] uppercase transition-all duration-300 hover:bg-[#F8F5EF] hover:text-forest"
             >
               Explore Gifts

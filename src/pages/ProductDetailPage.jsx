@@ -15,7 +15,7 @@ function ProductDetailPage() {
 
   return (
     <div className="bg-ivory">
-      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
+      <div className="mx-auto hidden max-w-6xl px-4 pt-6 sm:px-6 lg:block lg:px-8">
         <button
           type="button"
           onClick={() => navigate('/')}

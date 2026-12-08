@@ -4,7 +4,7 @@ BloomCart is a premium single-page flower and gift storefront built with React a
 
 ## Overview
 
-This project was developed as a polished portfolio/internship submission piece. The focus is on:
+This project was developed as a first week internship submission piece. The focus is on:
 
 - premium UI/UX and brand consistency
 - responsive, mobile-first layout
@@ -36,7 +36,7 @@ This project was developed as a polished portfolio/internship submission piece. 
 
 ### Prerequisites
 
-- Node.js 18+ (recommended: current LTS)
+- Node.js 18+ 
 - npm
 
 ### Setup
@@ -51,7 +51,6 @@ npm install
 npm run dev
 ```
 
-Then open the local URL shown in the terminal (usually `http://localhost:5173`).
 
 ### Build for production
 
@@ -109,7 +108,6 @@ bloomcart/
 
 ## Screenshots
 
-> Add screenshots/GIFs before publishing.
 
 - **Home / Hero**
   - `![Hero section](./docs/screenshots/hero.png)`
@@ -120,24 +118,6 @@ bloomcart/
 - **Mobile View**
   - `![Mobile view](./docs/screenshots/mobile.png)`
 
-## Known Limitations
-
-- Frontend-only demo: no backend, authentication, or real checkout/payment processing
-- Product/catalog data is static and stored locally in `src/data/products.js`
-- Product images are loaded from Unsplash (requires internet access)
-- Search/filtering is client-side and limited to the included sample catalog
-- No order management, shipping/tax calculation, or inventory tracking
-
-## Future Improvements
-
-- Product detail modal/page with richer content
-- Dedicated wishlist view and shareable saved items
-- Sort options (price, rating, newest)
-- Pagination or "load more" for larger catalogs
-- Checkout flow UI (address/shipping summary) with form validation (still frontend-only demo)
-- Better image optimization/local asset pipeline
-- Automated tests (component + interaction tests)
-- Optional backend integration for real catalog/cart/orders
 
 ## Notes
 
