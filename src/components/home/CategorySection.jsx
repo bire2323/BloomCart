@@ -59,7 +59,7 @@ function CategorySection({ selectedCategory = 'All', onSelectCategory }) {
                   />
                 </div>
                 <div className="mt-4">
-                  <p className={`font-sans text-[15px] font-medium tracking-[0.01em] transition-colors duration-200 group-hover:text-forest ${isSelected ? 'text-forest' : 'text-ink'}`}>
+                  <p className={`font-sans text-[14px] font-medium tracking-[0.01em] transition-colors duration-200 group-hover:text-forest ${isSelected ? 'text-forest' : 'text-ink'}`}>
                     {category.name}
                   </p>
                   <p className="mt-1 text-[13px] leading-relaxed text-muted">

@@ -44,7 +44,7 @@ function MobileFilterSheet({
 
       <div className="absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-2xl border-t border-line bg-[#FCFAF6] shadow-[0_-20px_50px_rgba(37,41,35,0.2)]">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="font-serif text-[1.35rem] tracking-[-0.01em] text-ink">Filter &amp; Sort</h2>
+          <h2 className="font-serif text-[1.2rem] tracking-[-0.01em] text-ink">Filter &amp; Sort</h2>
           <button
             type="button"
             onClick={onClose}

@@ -39,15 +39,15 @@ function Hero() {
             Flowers &amp; thoughtful gifts
           </p>
 
-          <h1 className="font-serif text-[2.6rem] leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.6rem] xl:text-[4.25rem]">
+          <h1 className="font-serif text-[2.1rem] leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.9rem] xl:text-[3.4rem]">
             Make Every
             <span className="mt-1 block text-forest">Moment Bloom</span>
           </h1>
 
-          <p className="mt-5 max-w-[22rem] text-[15px] leading-[1.75] text-muted sm:hidden">
+          <p className="mt-5 max-w-[22rem] text-[14px] leading-[1.75] text-muted sm:hidden">
             Artisanal arrangements, seasonal botanical bouquets, and thoughtfully curated gifts.
           </p>
-          <p className="mt-7 hidden max-w-md text-[17px] leading-[1.85] text-muted sm:block">
+          <p className="mt-7 hidden max-w-md text-[16px] leading-[1.85] text-muted sm:block">
             Thoughtfully curated flowers and beautiful gifts for life&rsquo;s
             most meaningful moments.
           </p>
@@ -80,14 +80,14 @@ function Hero() {
 
           <div className="mt-10 flex items-start gap-6 border-t border-line pt-6 sm:mt-14 sm:items-center sm:gap-10 sm:pt-7">
             <div>
-              <p className="font-serif text-2xl text-forest">Fresh</p>
+              <p className="font-serif text-xl text-forest">Fresh</p>
               <p className="mt-1 text-[12px] tracking-[0.08em] text-muted uppercase">
                 Hand-selected blooms
               </p>
             </div>
             <span className="mt-1 h-10 w-px bg-line sm:mt-0" aria-hidden="true" />
             <div>
-              <p className="font-serif text-2xl text-forest">Thoughtful</p>
+              <p className="font-serif text-xl text-forest">Thoughtful</p>
               <p className="mt-1 text-[12px] tracking-[0.08em] text-muted uppercase">
                 Gifts with meaning
               </p>

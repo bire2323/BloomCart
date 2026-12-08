@@ -253,7 +253,7 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
             </p>
             <h2
               id="product-detail-title"
-              className="mt-2.5 font-serif text-[1.9rem] leading-[1.1] tracking-[-0.01em] text-ink sm:text-[2.3rem]"
+              className="mt-2.5 font-serif text-[1.6rem] leading-[1.12] tracking-[-0.01em] text-ink sm:text-[1.9rem]"
             >
               {product.name}
             </h2>
@@ -271,7 +271,7 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-4">
-              <p className="font-sans text-[24px] font-semibold tracking-[0.01em] text-ink">
+              <p className="font-sans text-[22px] font-semibold tracking-[0.01em] text-ink">
                 {formatPrice(unitPrice)}
               </p>
               <div className="flex items-center gap-3">
@@ -302,7 +302,7 @@ function ProductDetail({ product, variant = 'modal', onClose }) {
             </div>
 
             {product.shortDescription && (
-              <p className="mt-5 text-[15px] leading-[1.8] text-muted">{product.shortDescription}</p>
+              <p className="mt-5 text-[14px] leading-[1.8] text-muted">{product.shortDescription}</p>
             )}
 
             {/* Size selection (only for products that define sizes) */}

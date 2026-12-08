@@ -6,8 +6,8 @@ function ShopEmptyState({ hasSearch, searchQuery, onClearSearch, onClearFilters 
       <div className="mx-auto flex h-14 w-14 items-center justify-center border border-line bg-ivory text-sage">
         <Flower2 className="h-6 w-6" strokeWidth={1.3} aria-hidden="true" />
       </div>
-      <p className="mt-6 font-serif text-[1.8rem] text-ink">No blooms found</p>
-      <p className="mx-auto mt-4 max-w-md text-[15px] leading-[1.8] text-muted">
+      <p className="mt-6 font-serif text-[1.55rem] text-ink">No blooms found</p>
+      <p className="mx-auto mt-4 max-w-md text-[14px] leading-[1.8] text-muted">
         {hasSearch
           ? `We couldn’t find any pieces matching “${searchQuery}”. Try another search or explore our complete collection.`
           : 'No pieces match the selected filters right now. Try adjusting your filters to see more of the collection.'}

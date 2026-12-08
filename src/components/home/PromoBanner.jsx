@@ -24,11 +24,11 @@ function PromoBanner() {
               <span className="inline-block h-px w-6 bg-blush/70" aria-hidden="true" />
               A thoughtful gesture
             </p>
-            <h2 className="mt-6 font-serif text-[2.2rem] leading-[1.12] tracking-[-0.01em] text-[#F8F5EF] sm:text-[2.8rem]">
+            <h2 className="mt-6 font-serif text-[1.8rem] leading-[1.15] tracking-[-0.01em] text-[#F8F5EF] sm:text-[2.2rem]">
               Give Something
               <span className="mt-1 block text-blush">Beautiful</span>
             </h2>
-            <p className="mt-6 text-[16px] leading-[1.9] text-[#E6E1D8]">
+            <p className="mt-6 text-[15px] leading-[1.9] text-[#E6E1D8]">
               Discover thoughtful gifts and fresh flowers for every special occasion.
               Each piece is chosen to make the moment feel personal.
             </p>

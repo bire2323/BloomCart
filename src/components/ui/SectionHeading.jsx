@@ -14,11 +14,11 @@ function SectionHeading({ eyebrow, title, description, align = 'center', as = 'h
           <span className="inline-block h-px w-6 bg-sage" aria-hidden="true" />
         </p>
       )}
-      <Tag className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.01em] text-ink sm:text-[2.5rem]">
+      <Tag className="mt-4 font-serif text-[1.65rem] leading-[1.18] tracking-[-0.01em] text-ink sm:text-[2rem]">
         {title}
       </Tag>
       {description && (
-        <p className="mt-5 max-w-xl text-[16px] leading-[1.85] text-muted">
+        <p className="mt-5 max-w-xl text-[15px] leading-[1.85] text-muted">
           {description}
         </p>
       )}

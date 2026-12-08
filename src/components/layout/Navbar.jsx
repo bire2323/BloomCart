@@ -96,11 +96,11 @@ function Navbar({
             event.preventDefault()
             handleNavClick('#home')
           }}
-          className="flex shrink-0 items-center gap-2 font-serif text-[1.7rem] font-medium tracking-tight text-forest"
+          className="flex shrink-0 items-center gap-2 font-serif text-[1.5rem] font-medium tracking-tight text-forest"
           aria-label="BloomCart home"
         >
           <img src="/logoBloomCart.png" alt="BloomCart logo" className="h-9 w-9 lg:h-16 lg:w-18" />
-          <span className="hidden font-serif text-[1.25rem] font-medium tracking-tight text-forest min-[360px]:inline lg:hidden">
+          <span className="hidden font-serif text-[1.1rem] font-medium tracking-tight text-forest min-[360px]:inline lg:hidden">
             BloomCart
           </span>
         </a>

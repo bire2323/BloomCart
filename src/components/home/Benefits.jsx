@@ -78,14 +78,14 @@ function Benefits() {
                   <Icon className="h-5 w-5" strokeWidth={1.4} aria-hidden="true" />
                 </span>
                 <h3
-                  className={`mt-5 font-sans text-[16px] font-medium tracking-[0.01em] transition-colors duration-300 ${
+                  className={`mt-5 font-sans text-[15px] font-medium tracking-[0.01em] transition-colors duration-300 ${
                     isActive ? 'text-ink' : 'text-[#F8F5EF] group-hover:text-ink'
                   }`}
                 >
                   {benefit.title}
                 </h3>
                 <p
-                  className={`mt-2.5 text-[14px] leading-[1.8] transition-colors duration-300 ${
+                  className={`mt-2.5 text-[13.5px] leading-[1.8] transition-colors duration-300 ${
                     isActive ? 'text-muted' : 'text-[#D6D2C9] group-hover:text-muted'
                   }`}
                 >

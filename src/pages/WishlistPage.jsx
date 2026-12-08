@@ -29,10 +29,10 @@ function WishlistEmptyState({ isSharedView, onExplore }) {
       <div className="mx-auto flex h-14 w-14 items-center justify-center border border-line bg-white text-blush">
         <Heart className="h-6 w-6" strokeWidth={1.3} aria-hidden="true" />
       </div>
-      <p className="mt-6 font-serif text-[1.8rem] leading-tight text-ink">
+      <p className="mt-6 font-serif text-[1.55rem] leading-tight text-ink">
         {isSharedView ? 'This wishlist is empty' : 'Your wishlist is empty'}
       </p>
-      <p className="mx-auto mt-4 max-w-md text-[15px] leading-[1.8] text-muted">
+      <p className="mx-auto mt-4 max-w-md text-[14px] leading-[1.8] text-muted">
         {isSharedView
           ? 'This shared link doesn’t contain any available pieces right now.'
           : 'Tap the heart on any flower or gift to save it here for later.'}

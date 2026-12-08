@@ -75,12 +75,12 @@ function Footer() {
                 event.preventDefault()
                 handleNavClick('#home')
               }}
-              className="shrink-0 font-serif text-[1.7rem] font-medium tracking-tight text-forest"
+              className="shrink-0 font-serif text-[1.5rem] font-medium tracking-tight text-forest"
               aria-label="BloomCart home"
             >
               <img src="/logoBloomCart.png" alt="BloomCart logo" className="h-16 lg:h-24 w-18 lg:w-24" />
             </a>
-            <p className="mt-5 max-w-sm text-[15px] leading-[1.85] text-[#D6D2C9]">
+            <p className="mt-5 max-w-sm text-[14px] leading-[1.85] text-[#D6D2C9]">
               Thoughtfully curated flowers and beautiful gifts, crafted to make
               life&rsquo;s meaningful moments bloom.
             </p>
